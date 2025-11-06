@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise With Enoh - A Home for Readers, Writers & Creatives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-text: #5c4b51;
+            --card-bg: #cab3c1;
+            --page-bg: #fff9e6;
+            --accent: #8b7280;
+            --light-accent: #e8d9de;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--primary-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Decorative Sun Elements */
+        .sun-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+        }
+
+        .sun-decoration.sun-1 {
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .sun-decoration.sun-2 {
+            bottom: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--card-bg) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 30px) rotate(10deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 249, 230, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(92, 75, 81, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 30px rgba(92, 75, 81, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--primary-text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-text);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2rem;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            color: var(--accent);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary-text);
+            color: var(--page-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(92, 75, 81, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-text);
+            border-color: var(--primary-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-text);
+            color: var(--page-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(92, 75, 81, 0.2);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .about-content, .ecosystem-content, .why-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(92, 75, 81, 0.1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(92, 75, 81, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-text);
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--primary-text);
+        }
+
+        .service-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Target Audience Section */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, var(--light-accent) 0%, var(--card-bg) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(92, 75, 81, 0.08);
+        }
+
+        .audience-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(92, 75, 81, 0.15);
+        }
+
+        .audience-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-text);
+        }
+
+        /* Why SWE Section */
+        .why-swe {
+            background: linear-gradient(135deg, var(--light-accent) 0%, var(--page-bg) 100%);
+            border-radius: 30px;
+            padding: 4rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-swe::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 8rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: rgba(92, 75, 81, 0.1);
+            line-height: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-text);
+            color: var(--page-bg);
+            border-radius: 30px;
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-light {
+            background: var(--page-bg);
+            color: var(--primary-text);
+        }
+
+        .btn-light:hover {
+            background: var(--card-bg);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: var(--page-bg);
+            border-color: var(--page-bg);
+        }
+
+        .btn-outline-light:hover {
+            background: var(--page-bg);
+            color: var(--primary-text);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-text);
+            color: var(--page-bg);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--page-bg);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.2);
+            color: var(--card-bg);
+        }
+
+        .footer-hashtag {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 249, 230, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Fade-in Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--page-bg);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(92, 75, 81, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                pointer-events: none;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .services-grid,
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons,
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .why-swe {
+                padding: 2rem;
+            }
+
+            .cta-section {
+                padding: 3rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Elements -->
+    <div class="sun-decoration sun-1"></div>
+    <div class="sun-decoration sun-2"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="https://page.gensparksite.com/v1/base64_upload/f3484740c751324cd9e46b3d1723d178" alt="SWE Logo" class="logo-img">
+                <span class="logo-text">Sunrise With Enoh</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#audience">Community</a></li>
+                <li><a href="#cta">Join Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://page.gensparksite.com/v1/base64_upload/f3484740c751324cd9e46b3d1723d178" alt="Sunrise With Enoh" class="hero-logo">
+            <h1>A Home for Readers, Writers & Creatives</h1>
+            <p class="hero-subtitle">
+                Sunrise With Enoh is where African stories come alive, where creative souls find belonging, and where culture meets community. We are a literary ecosystem built to connect, empower, and uplift—transforming readers into writers, dreamers into creators, and isolated voices into a powerful chorus of cultural storytelling.
+            </p>
+            <div class="hero-buttons">
+                <a href="mailto:sunrisewithenoh@gmail.com" class="btn btn-primary"><span>Work With Us</span></a>
+                <a href="https://chat.whatsapp.com/FATc2MQCF4gHXq0jGjm4Go" target="_blank" class="btn btn-secondary"><span>Join the Community</span></a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <p>
+                What began as a simple book club has blossomed into something far greater. Sunrise With Enoh started with a handful of readers gathering to discuss stories that moved them, but the conversations deepened, the connections strengthened, and the vision expanded. We realized we weren't just discussing books—we were building a movement. Today, SWE is a thriving ecosystem where creativity is nurtured, where African youth discover their voices, and where women and multipotential creatives find the support they need to flourish. We are more than a community; we are a cultural home.
+            </p>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section class="fade-in">
+        <h2 class="section-title">How It All Connects</h2>
+        <div class="ecosystem-content">
+            <p>
+                Everything at Sunrise With Enoh is intentionally interwoven. Our <strong>Community</strong> fuels our <strong>Media</strong>, sharing stories that deserve amplification. Our <strong>Media</strong> elevates <strong>Creatives</strong>, giving them platforms and visibility. Our <strong>Agency</strong> supports these creatives professionally, helping them monetize their gifts and navigate the publishing world. Our <strong>Shop</strong> sustains the ecosystem, turning passion into livelihood. Our <strong>Events</strong> deepen the bonds of belonging, creating spaces for learning and collaboration. And our <strong>Technology</strong> vision scales it all globally, ensuring that no matter where you are, you have access to this vibrant world of African storytelling.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+        <h2 class="section-title">What We Offer</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">👥</span>
+                <h3>Community</h3>
+                <ul>
+                    <li>Book clubs (free and paid tiers)</li>
+                    <li>Mentorship sessions</li>
+                    <li>Writing circles</li>
+                    <li>Creative collaboration spaces</li>
+                    <li>Safe discussion and growth environment</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📱</span>
+                <h3>Media</h3>
+                <ul>
+                    <li>Social storytelling campaigns</li>
+                    <li>Podcasts featuring authors and creatives</li>
+                    <li>Video interviews and documentaries</li>
+                    <li>Cultural engagement content</li>
+                    <li>Thought leadership articles</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">✍️</span>
+                <h3>Agency (Author & Creative Services)</h3>
+                <ul>
+                    <li>Representation for indie and emerging authors</li>
+                    <li>Creative portfolio representation</li>
+                    <li>Publishing and marketing guidance</li>
+                    <li>Monetization & partnership facilitation</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🛍️</span>
+                <h3>Shop / Commerce</h3>
+                <ul>
+                    <li>Physical and digital books</li>
+                    <li>Curated book bundles</li>
+                    <li>Branded merchandise & stationery</li>
+                    <li>Digital writing resources and templates</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🎭</span>
+                <h3>Events & Experiential</h3>
+                <ul>
+                    <li>Writing and publishing workshops</li>
+                    <li>Creative masterclasses</li>
+                    <li>Online and offline meetups</li>
+                    <li>Author showcases and cultural gatherings</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🚀</span>
+                <h3>Future Technology & Platforms</h3>
+                <ul>
+                    <li>SWE Device (for reading experiences)</li>
+                    <li>SWE App (integrating all services)</li>
+                    <li>Creative hubs and co-working spaces</li>
+                    <li>Global platform expansion</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section id="audience" class="fade-in">
+        <h2 class="section-title">Who We Support</h2>
+        <div class="audience-grid">
+            <div class="audience-card">
+                <div class="audience-icon">📚</div>
+                <h3>New & Indie Authors</h3>
+            </div>
+            <div class="audience-card">
+                <div class="audience-icon">❤️</div>
+                <h3>Readers & Cultural Lovers</h3>
+            </div>
+            <div class="audience-card">
+                <div class="audience-icon">🎨</div>
+                <h3>Multipotential Creatives</h3>
+            </div>
+            <div class="audience-card">
+                <div class="audience-icon">🌍</div>
+                <h3>Young African Storytellers</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SWE Section -->
+    <section class="fade-in">
+        <h2 class="section-title">Why Sunrise With Enoh Matters</h2>
+        <div class="why-swe">
+            <div class="why-content">
+                <p>
+                    In a world that often overlooks African narratives, Sunrise With Enoh stands as a beacon of cultural pride and creative excellence. We matter because we believe that every story deserves to be told, every voice deserves to be heard, and every creative deserves a path forward. We are building bridges where there were walls, creating opportunities where there was scarcity, and fostering belonging where there was isolation. We are not just about books—we are about building legacies. We are about ensuring that the next generation of African creatives doesn't have to struggle alone, wondering if their work matters. At SWE, you matter. Your creativity matters. Your story matters. And together, we rise.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="fade-in">
+        <div class="cta-section">
+            <h2>Ready to Be Part of Something Beautiful?</h2>
+            <p>
+                Whether you're an author seeking representation, a reader looking for community, or a creative searching for your tribe—this is your invitation. Join us as we build the future of African storytelling together.
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:sunrisewithenoh@gmail.com" class="btn btn-light"><span>Work With Us</span></a>
+                <a href="https://chat.whatsapp.com/FATc2MQCF4gHXq0jGjm4Go" target="_blank" class="btn btn-outline-light"><span>Join the Community</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <img src="https://page.gensparksite.com/v1/base64_upload/f3484740c751324cd9e46b3d1723d178" alt="SWE Logo" class="footer-logo">
+            <div class="footer-text">
+                Where Stories Rise with the Sun
+            </div>
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="mailto:sunrisewithenoh@gmail.com" title="Email">✉️</a>
+            </div>
+            <div class="footer-hashtag">#SunriseWithEnoh</div>
+            <p>Email: sunrisewithenoh@gmail.com</p>
+            <div class="copyright">
+                &copy; 2025 Sunrise With Enoh. All rights reserved. Built with love for African creatives.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade-in Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Smooth Scroll Enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 100;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Service Card Tilt Effect
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Cursor Trail Effect (Optional Creative Touch)
+        let mouseX = 0;
+        let mouseY = 0;
+        let trails = [];
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Hide scroll indicator after scrolling
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (window.pageYOffset > 100 && scrollIndicator) {
+                scrollIndicator.style.opacity = '0';
+            } else if (scrollIndicator) {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / 700);
+            }
+        });
+
+        // Random floating animation for service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            const delay = index * 100;
+            setTimeout(() => {
+                card.style.animation = `fadeInUp 0.8s ease-out forwards`;
+            }, delay);
+        });
+
+        // Console message for developers
+        console.log('%c🌅 Sunrise With Enoh', 'font-size: 20px; color: #5c4b51; font-weight: bold;');
+        console.log('%cWhere African Stories Come Alive', 'font-size: 14px; color: #8b7280;');
+        console.log('%cInterested in collaborating? Email us at sunrisewithenoh@gmail.com', 'font-size: 12px; color: #cab3c1;');
+    </script>
+</body>
+</html>
